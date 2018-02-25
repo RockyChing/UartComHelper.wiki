@@ -4,7 +4,8 @@ Welcome to the UartComHelper wiki!
 串口的特点：  
 1、通用。由于串口的悠久历史，就连8位机51都必含串口。  
 2、易用易调试。硬件上来说，Rx/Tx/GND搞定；软件上，读写串口同样相当简易。而且，由于串口的普及，我们可以极其方便的在PC上调试串口通信。 
- 3、稳定。  
+ 
+3、稳定。  
 基于以上，在开发中经常需要调试串口通信，所以写了个小的串口通信demo。由于串口之上的协议各不相同，所以只提供基本的读写数据功能。
 
 # 二、编译
@@ -22,7 +23,7 @@ void PortSettingDialog::onDataRecv()
         return;
 
     QByteArray readData = mUartCom->readAll();
-	const char *rxBuffer = readData.data();
+    const char *rxBuffer = readData.data();
 
     updateRecvUI(rxBuffer, bytesAvailable);
 }
@@ -32,10 +33,10 @@ bytesAvailable()方法的返回值bytesAvailable可能比readData.size()小，�
 void PortSettingDialog::onDataRecv()
 {
     QByteArray readData = mUartCom->readAll();
-	if (readData.size() == 0)
+    if (readData.size() == 0)
         return;
 
-	const char *rxBuffer = readData.data();
+    const char *rxBuffer = readData.data();
     updateRecvUI(rxBuffer, readData.size());
 }
 ```
