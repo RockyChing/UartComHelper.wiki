@@ -13,9 +13,8 @@ Welcome to the UartComHelper wiki!
 ![](https://github.com/RockyChing/UartComHelper/blob/master/doc/app_screencap0.png)
 
 # 三、重要更新
-在接收串口数据时：
-`
-void PortSettingDialog::onDataRecv()
+在接收串口数据时：  
+`void PortSettingDialog::onDataRecv()
 {
     const qint64 bytesAvailable = mUartCom->bytesAvailable();
     if (bytesAvailable == 0)
@@ -25,8 +24,7 @@ void PortSettingDialog::onDataRecv()
 	const char *rxBuffer = readData.data();
 
     updateRecvUI(rxBuffer, bytesAvailable);
-}
-`
+}`
 bytesAvailable()方法的返回值bytesAvailable可能比readData.size()小，所以如果使用bytesAvailable进行数据处理的话，无疑会遗漏数据，自然这是错误的。所以我们不要使用bytesAvailable()丈量数据长度，正确的串口数据接收方式：
 `
 void PortSettingDialog::onDataRecv()
